@@ -1,0 +1,34 @@
+DoDonPachi Resurrection Complete Edition 1.0
+============================================
+
+You need an RGH/JTAG Xbox 360 and your own copy of the game (Japanese or PAL/NTSC version),
+extracted to a folder with default.xex, dat12.bin and res in it.
+
+You also need your own copy of the iPhone version: the .ipa file of DoDonPachi Resurrection HD
+(1.0.0 or 1.0.1.3). Hibachi's graphics and the Smartphone soundtrack are made from it.
+
+Japanese version only - you also need the title update file:
+  TU_11LK1US_000000C000000.00000000000G3
+  (on the console in Content\0000000000000000\435A07DC\000B0000\)
+
+If you have the Black Label or Ver 1.51 DLC, you need its files too:
+  Content\0000000000000000\435A07DC\00000002\   (Japanese version)
+  Content\0000000000000000\545A07D2\00000002\   (PAL/NTSC version)
+
+1. Copy the game folder from your console to your PC. Put the iPhone .ipa file,
+   the title update (Japanese version) and your DLC files inside it.
+2. Drag the game folder onto "DoDonPachi Resurrection Patcher.exe" and wait for "Done!".
+   This takes a few minutes.
+3. Open the new "COPY TO XBOX" folder. Copy everything inside "1 - Game folder" over the game
+   on your console, replacing the old files.
+4. Copy the Content folder inside "2 - Hard drive" to the hard drive of your console (Hdd1),
+   where there already is a Content folder. This adds the iPhone soundtrack.
+5. In Aurora or FSD, turn off the title update for the game.
+
+Leave your DLC installed on the console. Your game folder on the PC is never changed:
+keep it as your backup.
+
+If Windows says it protected your PC: click "More info", then "Run anyway".
+
+Help, pictures and the full list of features:
+https://github.com/PaulAtreides67/dodonpachi-resurrection-complete-edition
