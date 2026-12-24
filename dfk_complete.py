@@ -31,6 +31,7 @@ from xexcommon import unpack_basic  # noqa: E402
 from xexpatch import apply_patch  # noqa: E402
 
 PROGRAM_DIR = os.path.dirname(os.path.abspath(sys.executable)) if getattr(sys, "frozen", False) else HERE
+DATA_NAME = "dfk_data.bin"
 OUT_NAME = "COPY TO XBOX"
 GAME_PART, PACK_PART = "1 - Game folder", "2 - Hard drive"
 VERSIONS = {"jp": ("Japanese version", "435A07DC"), "pal": ("PAL/NTSC version", "545A07D2")}
@@ -178,9 +179,9 @@ def build_program(info, raw, updates):
 
 
 def run(args):
-    data = os.path.join(HERE, "dfk_data.bin")
+    data = os.path.join(HERE, DATA_NAME)
     if not os.path.isfile(data):
-        raise Problem("dfk_data.bin is missing. Download the patcher again.")
+        raise Problem("%s is missing. Download the patcher again." % DATA_NAME)
     with zipfile.ZipFile(io.BytesIO(read(data))) as z:
         about = json.loads(z.read("info.json"))
         print("%s %s\n" % (about["name"], about["version"]))
@@ -207,16 +208,17 @@ def run(args):
         raise Problem("Not enough free space next to the patcher. It needs about %d MB." % ((size >> 20) + 100))
 
     paths = extra + nearby(game)
-    phone = read_iphone(paths, {int(n): h for n, h in about["iphone"].items()})
+    music = patch.get("music")
+    phone = read_iphone(paths, {int(n): h for n, h in about["iphone"].items()}) if music else {}
+    game_part = GAME_PART if music else ""
     found = packages(paths, title)
     updates = {}
     if patch["tu_sha1"]:
         updates = read_title_update([p for p in found if os.path.getsize(p) < (16 << 20)], game, patch["tu_sha1"])
     dlc = from_packages(found, {v["source"]: v["source_sha1"] for v in patch["files"].values() if v["dlc"]})
     missing = [DLC_NAMES[v["source"]] for v in patch["files"].values() if v["dlc"] and v["source"] not in dlc]
-    music = patch["music"]
-    disc_music = original(game, *music["mm"])
-    steps = len(patch["files"]) + len(patch["res"]) - len(missing) + len(soundtrack.TRACKS)
+    disc_music = original(game, *music["mm"]) if music else None
+    steps = len(patch["files"]) + len(patch["res"]) - len(missing) + (len(soundtrack.TRACKS) if music else 0)
     n = 0
     pending = []
 
@@ -240,20 +242,21 @@ def run(args):
                 raw = dlc[info["source"]]
             else:
                 raw = original(game, info["source"], info["source_sha1"])
-            keep(GAME_PART, key, build_program(info, raw, updates))
+            keep(game_part, key, build_program(info, raw, updates))
             step()
-        pieces = ios_art.pieces({k: ios_art.page(phone[k]) for k in ios_art.PAGES})
+        pieces = ios_art.pieces({k: ios_art.page(phone[k]) for k in ios_art.PAGES}) if music else {}
         for key, info in patch["res"].items():
             done = build_res(info, original(game, key, info["source_sha1"]) if info["source_sha1"] else b"", new, pieces)
             if sha1(done) != info["sha1"]:
                 raise RuntimeError("check failed: " + key)
-            keep(GAME_PART, key, done)
+            keep(game_part, key, done)
             step()
-        cut = lambda at: new[at[0]:at[0] + at[1]]
-        tracks = soundtrack.make_tracks({k: phone[k] for k in soundtrack.FILES}, max(1, min(4, (os.cpu_count() or 2) // 2)), step)
-        archives = {name + ".bin": soundtrack.archive(cut(music["archives"][name]), data) for name, data in tracks.items()}
-        pack, content = soundtrack.package(cut(music["head"]), {**archives, "mm.bin": disc_music})
-        keep(PACK_PART, "Content/0000000000000000/%s/00000002/%s" % (title, pack), content)
+        if music:
+            cut = lambda at: new[at[0]:at[0] + at[1]]
+            tracks = soundtrack.make_tracks({k: phone[k] for k in soundtrack.FILES}, max(1, min(4, (os.cpu_count() or 2) // 2)), step)
+            archives = {name + ".bin": soundtrack.archive(cut(music["archives"][name]), data) for name, data in tracks.items()}
+            pack, content = soundtrack.package(cut(music["head"]), {**archives, "mm.bin": disc_music})
+            keep(PACK_PART, "Content/0000000000000000/%s/00000002/%s" % (title, pack), content)
         for path in pending:
             os.replace(path + ".tmp", path)
     except BaseException:
@@ -268,11 +271,14 @@ def run(args):
 
     print("\n\nDone! Your game folder was not changed.\n")
     print("The new files are here:\n  %s\n" % out)
-    print("1. Copy everything inside \"%s\" over the game on your console and replace the old files." % GAME_PART)
-    print("2. Copy the Content folder inside \"%s\" to the hard drive of your console (Hdd1), where there is already\n"
-          "   a Content folder. This adds the iPhone soundtrack, nothing is replaced." % PACK_PART)
+    todo = ["Copy everything inside \"%s\" over the game on your console and replace the old files." % (game_part or OUT_NAME)]
+    if music:
+        todo.append("Copy the Content folder inside \"%s\" to the hard drive of your console (Hdd1), where there is already\n"
+                    "   a Content folder. This adds the iPhone soundtrack, nothing is replaced." % PACK_PART)
     if patch["tu_sha1"]:
-        print("3. Turn off the game's title update in Aurora or FSD. The new files already include it.")
+        todo.append("Turn off the game's title update in Aurora or FSD. The new files already include it.")
+    for i, line in enumerate(todo, 1):
+        print("%d. %s" % (i, line))
     if missing:
         print("\nNot patched, because the DLC was not in the game folder: %s." % ", ".join(missing))
         print("If you have this DLC on your console, copy its file into the game folder and run the patcher again.")

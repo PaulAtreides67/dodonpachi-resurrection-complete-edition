@@ -9,8 +9,8 @@ For players, everything you need is in the [README](README.md).
 | Title update | built in (`TU_11LK1US...G3`) | none needed |
 | `default.xex` | menus, mode list, training pages, replay list, options, sound settings | same |
 | `dat170.bin` | new module: Smartphone mode, made from `dat12.bin` (Ver 1.5) | same |
-| `dat12.bin`, `dat163.bin` | Auto Bomb choice in Ver 1.5 and Novice | same |
-| `dat112.bin` | Arrange A: crash fix, Boss2 training start | same |
+| `dat12.bin`, `dat163.bin` | Auto Bomb choice in Ver 1.5 and Novice, Restart music fix | same |
+| `dat112.bin` | Arrange A: crash fix, Boss2 training start, Restart music fix | same |
 | `dat222.bin` | Arrange B: title update only | not changed, not written |
 | `dat15.bin` (Black Label DLC) | Last Boss training row | same |
 | `dat111.bin` (Ver 1.51 DLC) | Auto Bomb choice, 14-digit score, results screen fix | Auto Bomb choice, 14-digit score |
@@ -31,6 +31,10 @@ The PAL/NTSC modules were built later than the Japanese title update from the sa
 - **iPhone soundtrack:** `soundtrack.py` joins the intro and loop of each tune (22.05 kHz WAV), brings them to 44.1 kHz with loop points on multiples of 128 samples, and puts the encoded files into a content package. `xma.py` is a small XMA2 encoder written for this patcher: 4 x 128 samples a frame, mid/side for all bands, one set of scale factors a frame, about 140 kbit/s. The console's decoder turns scale factors below 0 into loud noise, while FFmpeg plays them normally, so the encoder keeps them between 2 and 32.
 - The `.ipa` data files are XORed with a four-byte key. The program inside the `.ipa` isn't needed.
 - Every source file and every result is checked by SHA-1. If a check fails, nothing is left in the output folder. The soundtrack is the only part without a fixed checksum.
+
+## The Restart music fix
+
+When a stage is restarted, the original code picks the music before it sets the new route. The three route reads in the restart code now return the route that is about to be set. This applies to `dat12.bin`, `dat112.bin`, `dat163.bin` and `dat170.bin`. Black Label sets the route first, and Ver 1.51 and Arrange B have a fixed route there, so they don't need it.
 
 ## Running from source
 

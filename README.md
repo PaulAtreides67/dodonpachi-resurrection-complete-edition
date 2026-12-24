@@ -121,7 +121,7 @@ Black Label lets you choose whether a bomb goes off by itself when you're hit. N
 - The announcer now says the game's name on the main title screen. The recording was already in the game files, but never used.
 
 - **Arrange A** could crash if you switched between normal and boosted shots and used a hyper at the same moment, with auto-fire held down. It no longer does.
-- **Smartphone mode**: Restart plays the right music when you change route between stages. The original game plays the wrong track.
+- **Ver 1.5, Novice, Arrange A and Smartphone mode**: Restart plays the right music when you change route between stages. The original game plays the wrong track.
 
 ## Good to know
 
