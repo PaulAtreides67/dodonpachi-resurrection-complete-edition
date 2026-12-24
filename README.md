@@ -6,7 +6,9 @@ A fan patch that adds the **Smartphone mode** of the iPhone version to **DoDonPa
 
 It works with the **Japanese** version and the **PAL/NTSC** version.
 
-[How to install](#how-to-install) · [What's new in detail](#whats-new-in-detail) · [Something went wrong?](#if-something-goes-wrong)
+**Don't have the iPhone version, or don't want Smartphone mode?** Get the [QoL Patch](#dont-want-smartphone-mode) instead: only the fixes and extra options for the other modes.
+
+[How to install](#how-to-install) · [Without Smartphone mode](#dont-want-smartphone-mode) · [What's new in detail](#whats-new-in-detail) · [Something went wrong?](#if-something-goes-wrong)
 
 - **Smartphone mode**, with its own scoring system, the Hyper Cannon and **Hibachi as a playable ship**.
 - **Two sets of rules**: the original iPhone rules, or the new 2.0 rules, where the multiplier goes up to 99,999.
@@ -43,7 +45,7 @@ Recorded on a real Xbox 360.
 
 ## How to install
 
-1. **Download** the zip from the [Releases](../../releases/latest) page and unzip it.
+1. **Download** `DoDonPachi_Resurrection_Complete_Edition_1.0.zip` from the [Releases](../../releases/latest) page and unzip it.
 2. **Copy the game folder** from your console to your PC. Put the iPhone `.ipa` file, the title update (Japanese version) and your DLC files inside it.
 3. **Drag the game folder onto `DoDonPachi Resurrection Patcher.exe`** and wait for "Done!". It takes a few minutes, because the soundtrack has to be converted. The patcher finds out by itself which version you have.
 4. Open the new `COPY TO XBOX` folder. **Copy everything inside `1 - Game folder`** over the game on your console, replacing the old files.
@@ -51,6 +53,21 @@ Recorded on a real Xbox 360.
 6. In Aurora or FSD, **turn off the title update** for the game. The patched Japanese version already includes it.
 
 Leave your DLC installed on the console. The patcher never changes the game folder on your PC, so keep it as your backup.
+
+## Don't want Smartphone mode?
+
+There's a second download on the [Releases](../../releases/latest) page: the **QoL Patch** (`DoDonPachi_Resurrection_QoL_Patch_1.0.zip`). It keeps the game as it is and only adds the fixes and options for the other modes:
+
+- **Auto Bomb on or off** in Ver 1.5, Ver 1.51 and Novice, in training as well.
+- **Hibachi** in Arrange A training, and **Zatsuza** in Black Label training.
+- **Scores with 14 digits** in Ver 1.51: the counter no longer stops at 9,999,999,999,999. Score Attack keeps the original limit.
+- The **Arrange A crash** is fixed, and so is the results screen in the Japanese Ver 1.51.
+- **Restart plays the right music** when you change route between stages in Ver 1.5, Novice and Arrange A.
+- The announcer says the game's name on the title screen.
+
+You don't need the iPhone version for it. The Japanese version still needs its title update file, and if you have the DLC, those files too. Put them in the game folder as described [above](#how-to-install). Then drag your original game folder onto `DoDonPachi Resurrection QoL Patcher.exe`, copy everything inside `COPY TO XBOX` over the game on your console, and turn off the title update.
+
+Pick one of the two. The Complete Edition already has everything that's in the QoL Patch. If you want to switch, start again from your original game folder, and don't play Smartphone replays with the QoL Patch, because it doesn't have that mode.
 
 ## If something goes wrong
 

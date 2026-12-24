@@ -31,7 +31,7 @@ from xexcommon import unpack_basic  # noqa: E402
 from xexpatch import apply_patch  # noqa: E402
 
 PROGRAM_DIR = os.path.dirname(os.path.abspath(sys.executable)) if getattr(sys, "frozen", False) else HERE
-DATA_NAME = "dfk_data.bin"
+DATA_NAME = "dfk_data.bin"                                      # dfk_qol.py sets its own
 OUT_NAME = "COPY TO XBOX"
 GAME_PART, PACK_PART = "1 - Game folder", "2 - Hard drive"
 VERSIONS = {"jp": ("Japanese version", "435A07DC"), "pal": ("PAL/NTSC version", "545A07D2")}
@@ -208,7 +208,7 @@ def run(args):
         raise Problem("Not enough free space next to the patcher. It needs about %d MB." % ((size >> 20) + 100))
 
     paths = extra + nearby(game)
-    music = patch.get("music")
+    music = patch.get("music")                                   # the QoL patch has no Smartphone mode: no soundtrack, no iPhone copy
     phone = read_iphone(paths, {int(n): h for n, h in about["iphone"].items()}) if music else {}
     game_part = GAME_PART if music else ""
     found = packages(paths, title)

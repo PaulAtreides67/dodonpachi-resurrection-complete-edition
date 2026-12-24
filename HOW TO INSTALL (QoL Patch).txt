@@ -1,0 +1,28 @@
+DODONPACHI RESURRECTION QOL PATCH (Xbox 360)
+
+The fixes and extra options of the Complete Edition, without Smartphone mode.
+You don't need the iPhone version for this one.
+
+YOU NEED
+- An RGH/JTAG Xbox 360.
+- Your own copy of the game (Japanese or PAL/NTSC), extracted to a folder with default.xex in it.
+- Japanese version only: the title update, TU_11LK1US_000000C000000.00000000000G3
+  (on the console in Content\0000000000000000\435A07DC\000B0000\).
+- If you have the Black Label or Ver 1.51 DLC: those files too
+  (Content\0000000000000000\435A07DC\00000002\ or ...\545A07D2\00000002\).
+
+HOW TO INSTALL
+1. Copy the game folder from your console to your PC.
+   Put the title update (Japanese version) and your DLC files inside it.
+2. Drag the game folder onto "DoDonPachi Resurrection QoL Patcher.exe" and wait for "Done!".
+3. Copy everything inside the new "COPY TO XBOX" folder over the game on your console.
+4. Turn off the game's title update in Aurora or FSD. The patched Japanese version already includes it.
+
+Leave your DLC installed. The patcher never changes your game folder, so keep it as your backup.
+
+ALREADY USING THE COMPLETE EDITION?
+You don't need this patch: everything in it is already in the Complete Edition.
+To switch, start from your original game folder. Don't install one over the other.
+
+If Windows says it protected your PC, click "More info", then "Run anyway".
+More help: https://github.com/PaulAtreides67/dodonpachi-resurrection-complete-edition

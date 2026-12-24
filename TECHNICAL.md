@@ -36,6 +36,10 @@ The PAL/NTSC modules were built later than the Japanese title update from the sa
 
 When a stage is restarted, the original code picks the music before it sets the new route. The three route reads in the restart code now return the route that is about to be set. This applies to `dat12.bin`, `dat112.bin`, `dat163.bin` and `dat170.bin`. Black Label sets the route first, and Ver 1.51 and Arrange B have a fixed route there, so they don't need it.
 
+## The QoL Patch
+
+`dfk_qol.py` runs the same patcher with `dfk_qol_data.bin`. All the `dat` modules it writes come out the same as in the Complete Edition. `dat170.bin`, the sound pack and the boot intro are left out. `default.xex` has only the hooks for the Auto Bomb choice, the 14-digit score in Ver 1.51 (always on, there is no SCORE CAP option), the last boss settings, the title voice and loading the two DLC modules. Two `res` archives change, for the Auto Bomb plates.
+
 ## Running from source
 
 `pip install -r requirements.txt`, then `python dfk_complete.py "path\to\game folder" "path\to\iphone.ipa"` (the `.ipa` can also be in the game folder). The releases are built with NumPy 2.5.4 and Pillow 13.0.0. If a file fails its check, try these versions. The game folder is only read; the result goes into `COPY TO XBOX` next to the script.
@@ -44,12 +48,15 @@ The `.exe` is made with PyInstaller:
 
 `pyinstaller --onefile --console --name "DoDonPachi Resurrection Patcher" --add-data "dfk_data.bin;." dfk_complete.py`
 
+`pyinstaller --onefile --console --name "DoDonPachi Resurrection QoL Patcher" --add-data "dfk_qol_data.bin;." dfk_qol.py`
+
 ## Files
 
 | File | Purpose |
 |---|---|
 | `dfk_complete.py` | the patcher |
 | `dfk_data.bin` | patch data for both versions |
+| `dfk_qol.py`, `dfk_qol_data.bin` | the QoL Patch and its data |
 | `respatch.py` | puts the files together |
 | `iphone.py`, `ios_art.py` | read the `.ipa`, make the sprites |
 | `soundtrack.py`, `xma.py`, `xma_tables.py` | make the sound pack, XMA2 encoder and its tables |
